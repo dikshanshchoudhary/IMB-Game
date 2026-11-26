@@ -1,0 +1,10 @@
+episodes_per_scenario: 3
+seeds: [1000, 1001, 1002]
+output_dir: reports/stage5
+scenarios:
+  - nominal
+  - sparse_topology
+  - dense_topology
+  - scarce_resources
+  - limited_observation
+  - wide_observation
