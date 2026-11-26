@@ -1,5 +1,7 @@
 from imb.environment import IMBConfig, IMBEnv
+from imb.algorithms import PPOAgent, PPOConfig
 from visualization.metrics import numeric
+from visualization.model_manager import inspect_checkpoint
 from visualization.network_view import topology_figure
 from visualization.simulation_view import run_simulation
 
@@ -20,3 +22,12 @@ def test_simulation_view_reuses_abstract_environment():
 def test_numeric_parser():
     assert numeric("1.25") == 1.25
     assert numeric("not-a-number", 0.0) == 0.0
+
+
+def test_model_manager_reads_checkpoint_metadata(tmp_path):
+    checkpoint = tmp_path / "agent.pt"
+    PPOAgent(4, 3, PPOConfig(hidden_size=8)).save(checkpoint)
+    info = inspect_checkpoint(checkpoint)
+    assert info.kind == "PPO"
+    assert info.observation_size == 4
+    assert info.action_count == 3
