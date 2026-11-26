@@ -3,7 +3,7 @@ from imb.algorithms import PPOAgent, PPOConfig
 from visualization.metrics import numeric
 from visualization.model_manager import inspect_checkpoint
 from visualization.network_view import topology_figure
-from visualization.simulation_view import run_simulation
+from visualization.simulation_view import run_simulation, state_figure, trace_figure
 
 
 def test_topology_figure_uses_reset_environment():
@@ -17,6 +17,9 @@ def test_simulation_view_reuses_abstract_environment():
     result = run_simulation(IMBConfig(num_nodes=6, max_steps=8), "Random", "Rule-based", seed=3)
     assert result.steps <= 8
     assert result.outcome in {"attacker_success", "defender_contained", "timeout"}
+    assert len(result.trace) == result.steps
+    assert len(trace_figure(result).data) == 2
+    assert len(state_figure(result).data) == 4
 
 
 def test_numeric_parser():

@@ -1,10 +1,10 @@
-# IMB — Competitive Pursuit-Evasion Cybersecurity Simulator
+# IMB - Competitive Pursuit-Evasion Cybersecurity Simulator
 
 IMB is a research-oriented, dataset-free simulator for studying competitive pursuit-evasion dynamics under partial observability and resource constraints. It uses an abstract graph world: an attacker moves toward a designated target and a defender monitors and contains the attacker. The project is deliberately isolated from real systems and does not implement exploitation, malware, credential theft, persistence, unauthorized scanning, or operational evasion.
 
 ## Project status
 
-Stages 1–8 are implemented:
+Stages 1-8 are implemented:
 
 - abstract Gymnasium environment and topology generation;
 - random and rule-based baselines;
@@ -28,7 +28,7 @@ imb/
   experiments/    robustness scenarios, opponent pools, checkpoint adapters
   research/       multi-seed statistics, comparisons, exports
 visualization/    Streamlit dashboard and Plotly views
-configs/          reproducible Stage 1–6 configurations
+configs/          reproducible Stage 1-6 configurations
 tests/            unit, integration, reproducibility, and visualization tests
 docs/             architecture, environment, methods, experiments, results, research notes
 notebooks/        Colab wrapper that calls repository code
@@ -67,7 +67,7 @@ python -m pytest -q
 python -m imb.environment.smoke_test
 ```
 
-The repository currently has 31 automated tests covering environment contracts, baseline behavior, PPO, MAPPO, training, research statistics, experiment reproducibility, and dashboard helpers. Do not report a test result without rerunning the command in the target environment.
+The repository currently has 33 automated tests covering environment contracts, baseline behavior, PPO, MAPPO, training, research statistics, experiment reproducibility, and dashboard helpers. Do not report a test result without rerunning the command in the target environment.
 
 ## Training
 
@@ -124,4 +124,40 @@ IMB uses only abstract node IDs, graph edges, simulated alerts, resource budgets
 
 ## License and citation
 
-No license or citation metadata has been asserted in this repository. Add the project owner’s approved license and citation details before public release; do not assume that an absent license permits reuse.
+No license or citation metadata has been asserted in this repository. Add the project owner-approved license and citation details before public release; do not assume that an absent license permits reuse.
+
+## Product foundation: Phase 1
+
+The existing simulator and Streamlit research dashboard remain intact. A separate product foundation now lives in [backend/](backend/) and [frontend/](frontend/):
+
+- React + TypeScript + Vite + Tailwind-style dark enterprise console;
+- FastAPI service with `/api/v1/health` and `/api/v1/status`;
+- PostgreSQL-ready SQLAlchemy session and Alembic migration for the initial user model;
+- environment-backed settings through [.env.example](.env.example);
+- Docker Compose services for PostgreSQL, backend, and frontend;
+- explicit development states instead of fabricated AI detections, trained models, incidents, or risk scores.
+
+### Product foundation commands
+
+```powershell
+Copy-Item .env.example .env
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+In a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Run the product stack with Docker:
+
+```powershell
+docker compose up --build
+```
+
+The product UI is served at `http://localhost:5173`, the API at `http://localhost:8000`, and API documentation at `http://localhost:8000/docs`. The existing research dashboard remains available with `streamlit run visualization/dashboard.py`.

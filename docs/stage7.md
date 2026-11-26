@@ -5,11 +5,13 @@ Stage 7 adds a research-oriented dashboard in `visualization/dashboard.py`. It c
 The dashboard provides:
 
 - overview of the research system;
-- seeded simulation controls;
+- sidebar navigation with a branded research-console layout;
+- seeded simulation controls grouped into topology, resource, and agent settings;
 - Plotly abstract topology visualization;
 - random, rule-based, PPO, and MAPPO agent selection;
 - outcome and return metrics;
-- Stage 5/6 report comparison with Plotly charts;
+- per-step reward and state-transition trace tables;
+- Stage 5/6 report comparison with scenario and policy-pair filters;
 - local checkpoint metadata inspection.
 
 It never connects to real networks, scans hosts, executes payloads, or interprets real infrastructure.
