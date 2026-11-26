@@ -1,0 +1,26 @@
+total_steps: 512
+rollout_length: 128
+seed: 789
+device: cpu
+checkpoint_dir: checkpoints/stage4
+log_dir: logs/stage4/mappo
+eval_episodes: 5
+baseline_attacker: rule_based_attacker
+baseline_defender: rule_based_defender
+ppo_attacker_checkpoint: null
+ppo_defender_checkpoint: null
+environment:
+  num_nodes: 8
+  edge_probability: 0.25
+  max_steps: 40
+  initial_budget: 6
+  monitoring_budget: 3
+  alert_probability: 0.35
+  observation_radius: 1
+  seed: 789
+mappo:
+  hidden_size: 32
+  learning_rate: 0.0003
+  critic_learning_rate: 0.0003
+  update_epochs: 2
+  minibatch_size: 32
