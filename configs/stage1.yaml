@@ -1,0 +1,8 @@
+num_nodes: 12
+edge_probability: 0.22
+max_steps: 80
+initial_budget: 8
+monitoring_budget: 3
+alert_probability: 0.35
+observation_radius: 1
+seed: 7
