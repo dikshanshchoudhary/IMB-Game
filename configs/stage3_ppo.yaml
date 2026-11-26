@@ -1,0 +1,23 @@
+role: attacker
+opponent: rule_based_defender
+total_steps: 512
+rollout_length: 128
+seed: 123
+device: cpu
+checkpoint_dir: checkpoints/stage3
+log_dir: logs/stage3/attacker
+eval_episodes: 5
+environment:
+  num_nodes: 8
+  edge_probability: 0.25
+  max_steps: 40
+  initial_budget: 6
+  monitoring_budget: 3
+  alert_probability: 0.35
+  observation_radius: 1
+  seed: 123
+ppo:
+  hidden_size: 32
+  learning_rate: 0.0003
+  update_epochs: 2
+  minibatch_size: 32
