@@ -1,0 +1,12 @@
+seeds: 5
+episodes_per_seed: 5
+bootstrap_samples: 5000
+output_dir: reports/stage6
+primary_metric: zero_sum_return
+scenarios:
+  - nominal
+  - sparse_topology
+  - dense_topology
+  - scarce_resources
+  - limited_observation
+  - wide_observation
