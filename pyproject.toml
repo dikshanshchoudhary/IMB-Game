@@ -12,6 +12,7 @@ dependencies = ["gymnasium>=0.29", "networkx>=3.0", "numpy>=1.26", "pyyaml>=6.0"
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 rl = ["torch>=2.0", "tensorboard>=2.14", "scipy>=1.10", "matplotlib>=3.7"]
+dashboard = ["streamlit>=1.30", "plotly>=5.18"]
 
 [tool.setuptools.packages.find]
 include = ["imb*"]
