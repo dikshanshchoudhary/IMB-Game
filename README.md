@@ -167,3 +167,11 @@ The product UI is served at `http://localhost:5173`, the API at `http://localhos
 [Sentinel ML V1](docs/sentinel_ml_v1.md) provides the classical training pipeline. The validated artifact registry, activation, rollback, and inference contract are documented in [docs/model_management.md](docs/model_management.md). The Model Management page never displays a model as trained or active unless the registry has validated its real artifact and checksum.
 
 The FastAPI inference service is documented in [docs/detection_inference.md](docs/detection_inference.md). It requires the configured API key, an active validated artifact, and an exact registered feature schema.
+
+## Incident response
+
+The analyst-facing response workflow is documented in [docs/response_workflow.md](docs/response_workflow.md). It provides explainable recommendations, notes, explicit approval/rejection, Digital Twin-only simulated containment, closure reasons, and audit history. Apply all migrations with `alembic upgrade head` before starting the backend.
+
+## Digital Twin
+
+The isolated NetworkX Digital Twin is documented in [docs/digital_twin.md](docs/digital_twin.md). It manages virtual assets, connections, declarative scenarios, and simulation history, and routes synthetic events through the existing event-risk engine. It never connects to real infrastructure or performs scanning, exploitation, or traffic control. Apply migration `0004_create_digital_twin` with `alembic upgrade head`, then open the `Network Digital Twin` page in the frontend.
