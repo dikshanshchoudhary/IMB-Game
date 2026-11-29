@@ -168,6 +168,8 @@ The product UI is served at `http://localhost:5173`, the API at `http://localhos
 
 The FastAPI inference service is documented in [docs/detection_inference.md](docs/detection_inference.md). It requires the configured API key, an active validated artifact, and an exact registered feature schema.
 
+The additive PyTorch classifier and autoencoder pipeline is documented in [docs/dl_v1.md](docs/dl_v1.md). It preserves the existing classical candidates, exports genuine PyTorch checkpoints plus registry-compatible adapters, and requires held-out comparisons before activation.
+
 ## Incident response
 
 The analyst-facing response workflow is documented in [docs/response_workflow.md](docs/response_workflow.md). It provides explainable recommendations, notes, explicit approval/rejection, Digital Twin-only simulated containment, closure reasons, and audit history. Apply all migrations with `alembic upgrade head` before starting the backend.

@@ -1,0 +1,10 @@
+data_path: data/cicids2017.csv
+dataset_name: CICIDS2017
+dataset_version: documented-version
+label_column: Label
+output_dir: models/imb_dl_v1
+seed: 42
+epochs: 30
+batch_size: 64
+device: auto
+drop_columns: []
