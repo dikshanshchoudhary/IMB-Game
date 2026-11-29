@@ -161,3 +161,9 @@ docker compose up --build
 ```
 
 The product UI is served at `http://localhost:5173`, the API at `http://localhost:8000`, and API documentation at `http://localhost:8000/docs`. The existing research dashboard remains available with `streamlit run visualization/dashboard.py`.
+
+## Sentinel model management
+
+[Sentinel ML V1](docs/sentinel_ml_v1.md) provides the classical training pipeline. The validated artifact registry, activation, rollback, and inference contract are documented in [docs/model_management.md](docs/model_management.md). The Model Management page never displays a model as trained or active unless the registry has validated its real artifact and checksum.
+
+The FastAPI inference service is documented in [docs/detection_inference.md](docs/detection_inference.md). It requires the configured API key, an active validated artifact, and an exact registered feature schema.

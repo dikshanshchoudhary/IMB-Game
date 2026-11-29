@@ -34,6 +34,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def inference_payload_limit(request: Request, call_next):
+    if request.url.path.startswith("/api/v1/detection/"):
+        content_length = request.headers.get("content-length")
+        if content_length and int(content_length) > settings.inference_max_payload_bytes:
+            return JSONResponse(status_code=413, content={"detail": "Inference request payload is too large"})
+    return await call_next(request)
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     logger.exception("Unhandled API error for %s %s", request.method, request.url.path)
