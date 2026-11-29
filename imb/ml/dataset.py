@@ -38,6 +38,10 @@ def load_csv_dataset(path: str | Path, label_column: str) -> DatasetBundle:
     if not source.exists():
         raise FileNotFoundError(f"Dataset not found: {source}. Download it from the documented official source and pass the local CSV path.")
     frame = pd.read_csv(source, low_memory=False)
+    # CICIDS2017 CSVs contain leading/trailing whitespace in several headers,
+    # including the label header (" Label"). Normalize headers at ingestion so
+    # configuration can consistently refer to semantic names such as "Label".
+    frame.columns = [str(column).strip() for column in frame.columns]
     if label_column not in frame.columns:
         raise ValueError(f"Label column {label_column!r} not found. Available columns: {list(frame.columns)}")
     if frame.empty:

@@ -12,6 +12,10 @@ The autoencoder threshold is the configured validation reconstruction-error quan
 
 ## Reproducible commands
 
+### Dataset and storage
+
+IMB DL V1 requires the labeled CICIDS2017 flow CSV, not the original PCAP files. UNB documents five capture days totaling approximately 51.1 GB of PCAP data, while the machine-learning CSV package is much smaller. The current project configuration expects a verified merged CSV at `data/raw/CICIDS2017_MachineLearningCSV.csv`. In practice, plan for approximately 1.5–3 GB of working space for the CSV archive, extracted files, optional merge, temporary processing, and outputs; reserve at least 8 GB to avoid running out of space. The actual archive and extracted sizes must be recorded in the dataset manifest.
+
 Install the existing ML and PyTorch extras:
 
 ```powershell
