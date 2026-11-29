@@ -1,0 +1,15 @@
+dataset_name: CICIDS2017
+dataset_version: "2017 official release"
+source_url: "https://www.unb.ca/cic/datasets/ids-2017.html"
+label_definition: "Benign and documented attack-flow labels from the official release"
+data_path: data/raw/CICIDS2017_MachineLearningCSV.csv
+label_column: Label
+output_dir: models/sentinel_ml_v1
+group_column: null
+timestamp_column: Timestamp
+drop_columns: ["Flow ID", "Src IP", "Dst IP"]
+validation_size: 0.15
+test_size: 0.20
+random_state: 42
+scale_numeric: true
+select_k_best: all

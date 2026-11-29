@@ -9,3 +9,8 @@ reports/
 node_modules/
 frontend/dist/
 .env
+data/raw/
+models/*.joblib
+models/**/*.joblib
+models/**/*.json
+models/**/*.png

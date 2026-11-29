@@ -16,4 +16,6 @@ class SentinelConfig:
     random_state: int = 42
     scale_numeric: bool = True
     select_k_best: int | str = "all"
+    source_url: str = ""
+    label_definition: str = ""
 
