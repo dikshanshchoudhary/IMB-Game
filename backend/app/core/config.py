@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://imb:imb@localhost:5432/imb"
     secret_key: str = Field(default="development-only-change-me", min_length=16)
     access_token_expire_minutes: int = Field(default=30, ge=5, le=1440)
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     model_config = SettingsConfigDict(env_file=".env", env_prefix="IMB_", extra="ignore")
 

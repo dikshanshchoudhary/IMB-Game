@@ -6,3 +6,6 @@ __pycache__/
 checkpoints/
 logs/
 reports/
+node_modules/
+frontend/dist/
+.env
